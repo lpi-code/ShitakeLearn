@@ -49,6 +49,7 @@ export interface ProcessingRequest {
   langTgt: LanguageCode;
   subject?: string;
   userId: string;
+  onProgress?: (progress: number, message: string) => void;
 }
 
 export interface ProcessingResult {
@@ -106,13 +107,17 @@ export class StreamlinedProcessor {
   async process(request: ProcessingRequest): Promise<ProcessingResult> {
     const startTime = Date.now();
     const sessionId = crypto.randomUUID();
+    const progress = request.onProgress || (() => {});
     
     try {
+      progress(5, 'Starting processing...');
+      
       // Convert File to Buffer if needed
       const fileBuffer = request.file instanceof Buffer 
         ? request.file 
         : Buffer.from(await request.file.arrayBuffer());
       
+      progress(10, 'Computing file hash...');
       // Compute content hash for caching and deduplication
       const contentHash = computeContentHash(fileBuffer);
       
@@ -126,11 +131,13 @@ export class StreamlinedProcessor {
         subject: request.subject,
       });
 
+      progress(15, 'Checking cache...');
       // Check cache for complete processing result
       const cacheKey = this.createCacheKey(contentHash, request.langSrc, request.langTgt, request.subject);
       const cached = await this.redis.get(cacheKey);
       
       if (cached) {
+        progress(100, 'Retrieved from cache!');
         await this.logProcessingHistory(request.userId, sessionId, 'completed_from_cache', {
           processingTimeMs: Date.now() - startTime,
           fromCache: true,
@@ -144,26 +151,31 @@ export class StreamlinedProcessor {
         };
       }
 
+      progress(20, 'Extracting text from file...');
       // Step 1: Extract text (with caching)
       const { extractedText, extractionTimeMs } = await this.extractText(
         fileBuffer,
         request.contentType,
         request.fileName,
         request.langSrc,
-        contentHash
+        contentHash,
+        (extractionProgress) => progress(20 + extractionProgress * 0.3, 'Processing file content...')
       );
 
+      progress(50, 'Text extracted successfully');
       await this.logProcessingHistory(request.userId, sessionId, 'extraction_completed', {
         extractionTimeMs,
         textLength: extractedText.length,
         wordCount: extractedText.split(/\s+/).length,
       });
 
+      progress(55, 'Configuring AI model...');
       // Step 2: Generate flashcards
       const cardsStartTime = Date.now();
       const modelConfig = await this.getModelConfig();
       const selectedModel = chooseModel(modelConfig);
       
+      progress(60, 'Generating vocabulary glossary...');
       // Generate glossary first
       const glossary = await this.llmService.generateGlossary(
         extractedText,
@@ -172,6 +184,7 @@ export class StreamlinedProcessor {
         selectedModel
       );
 
+      progress(75, 'Creating flashcards...');
       // Generate flashcards
       const rawCards = await this.llmService.generateFlashcards(
         extractedText,
@@ -182,6 +195,7 @@ export class StreamlinedProcessor {
         selectedModel
       );
 
+      progress(90, 'Removing duplicate cards...');
       // Deduplicate cards
       const uniqueCards = await this.deduplicationService.removeDuplicates(rawCards);
       const deduplicationStats = {
@@ -190,6 +204,7 @@ export class StreamlinedProcessor {
         finalCount: uniqueCards.length,
       };
 
+      progress(95, 'Formatting cards...');
       // Format as markdown
       const cardsMarkdown = this.formatCardsAsMarkdown(uniqueCards, request.langSrc, request.langTgt);
       const llmTimeMs = Date.now() - cardsStartTime;
@@ -210,6 +225,7 @@ export class StreamlinedProcessor {
         },
       };
 
+      progress(98, 'Caching results...');
       // Cache the result (exclude processing time and metadata for caching)
       const cacheableResult = {
         cardsMarkdown,
@@ -223,13 +239,15 @@ export class StreamlinedProcessor {
       await this.redis.setex(cacheKey, 7 * 24 * 60 * 60, JSON.stringify(cacheableResult));
 
       await this.logProcessingHistory(request.userId, sessionId, 'completed', result);
-
+      
+      progress(100, `Generated ${result.cardCount} flashcards!`);
       return result;
 
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : String(error);
       const processingTimeMs = Date.now() - startTime;
 
+      progress(100, `Error: ${errorMessage}`);
       await this.logProcessingHistory(request.userId, sessionId, 'failed', {
         error: errorMessage,
         processingTimeMs,
@@ -248,7 +266,8 @@ export class StreamlinedProcessor {
     contentType: string,
     fileName: string,
     langSrc: LanguageCode,
-    contentHash: string
+    contentHash: string,
+    onProgress?: (progress: number) => void
   ): Promise<{ extractedText: string; extractionTimeMs: number }> {
     const startTime = Date.now();
 
@@ -268,13 +287,17 @@ export class StreamlinedProcessor {
     
     if (contentType === 'text/plain' || contentType === 'text/markdown') {
       // Direct text extraction
+      onProgress?.(50);
       extractedText = fileBuffer.toString('utf-8');
+      onProgress?.(100);
     } else if (contentType === 'application/pdf') {
       // PDF extraction (simplified - would integrate with existing PDF extractor)
+      onProgress?.(30);
       extractedText = await this.extractFromPDF(fileBuffer);
+      onProgress?.(100);
     } else if (contentType.startsWith('image/')) {
-      // OCR extraction (simplified - would integrate with existing OCR)
-      extractedText = await this.extractFromImage(fileBuffer, langSrc);
+      // OCR extraction with progress tracking
+      extractedText = await this.extractFromImage(fileBuffer, langSrc, onProgress);
     } else {
       throw new Error(`Unsupported file type: ${contentType}`);
     }
@@ -304,10 +327,65 @@ export class StreamlinedProcessor {
     }
   }
 
-  private async extractFromImage(fileBuffer: Buffer, langSrc: LanguageCode): Promise<string> {
-    // Basic OCR would require Tesseract.js or external OCR service
-    // For now, return a placeholder
-    throw new Error('Image OCR not yet implemented - would need Tesseract.js or cloud OCR service');
+  private async extractFromImage(
+    fileBuffer: Buffer, 
+    langSrc: LanguageCode, 
+    onProgress?: (progress: number) => void
+  ): Promise<string> {
+    try {
+      const Tesseract = await import('tesseract.js');
+      
+      // Map language codes to Tesseract language codes
+      const tesseractLangMap: Record<string, string> = {
+        'en': 'eng',
+        'es': 'spa',
+        'fr': 'fra', 
+        'de': 'deu',
+        'it': 'ita',
+        'pt': 'por',
+        'zh': 'chi_sim',
+        'ja': 'jpn',
+        'ko': 'kor',
+        'ar': 'ara',
+        'ru': 'rus',
+      };
+
+      const ocrLang = tesseractLangMap[langSrc] || 'eng';
+      
+      console.log(`Starting OCR with language: ${ocrLang}`);
+      onProgress?.(10);
+      
+      // Create worker and perform OCR
+      const worker = await Tesseract.createWorker(ocrLang, {
+        logger: (m) => {
+          // Update progress based on Tesseract progress
+          if (m.status === 'recognizing text' && m.progress) {
+            onProgress?.(10 + m.progress * 80); // Progress from 10% to 90%
+          }
+        }
+      });
+      
+      onProgress?.(20);
+      
+      try {
+        const { data: { text } } = await worker.recognize(fileBuffer);
+        
+        if (!text.trim()) {
+          throw new Error('No text could be extracted from the image');
+        }
+        
+        onProgress?.(100);
+        console.log(`OCR completed, extracted ${text.length} characters`);
+        return text.trim();
+        
+      } finally {
+        await worker.terminate();
+      }
+      
+    } catch (error) {
+      console.error('OCR extraction failed:', error);
+      throw new Error(`Image OCR failed: ${error instanceof Error ? error.message : 'Unknown error'}`);
+    }
   }
 
   private createCacheKey(contentHash: string, langSrc: LanguageCode, langTgt: LanguageCode, subject?: string): string {

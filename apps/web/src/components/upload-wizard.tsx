@@ -8,6 +8,7 @@ import { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { Progress } from '@/components/ui/progress';
 import { useSupabase } from '@/components/providers';
 import { useToast } from '@/components/ui/toaster';
 import { formatFileSize, getFileIcon } from '@/lib/utils';
@@ -46,6 +47,8 @@ export function UploadWizard({}: UploadWizardProps) {
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [step, setStep] = useState<'upload' | 'configure' | 'processing'>('upload');
+  const [progress, setProgress] = useState(0);
+  const [progressMessage, setProgressMessage] = useState('');
 
   const form = useForm<UploadForm>({
     resolver: zodResolver(uploadSchema),
@@ -115,9 +118,12 @@ export function UploadWizard({}: UploadWizardProps) {
     }
 
     setIsUploading(true);
+    setStep('processing');
+    setProgress(0);
+    setProgressMessage('Starting processing...');
     
     try {
-      // Create form data for immediate processing
+      // Create form data for streaming processing
       const formData = new FormData();
       formData.append('file', uploadedFile);
       formData.append('langSrc', data.lang_src);
@@ -126,8 +132,8 @@ export function UploadWizard({}: UploadWizardProps) {
         formData.append('subject', data.subject);
       }
 
-      // Process file immediately - no upload/storage step
-      const response = await fetch('/api/process-immediate', {
+      // Use Server-Sent Events for real-time progress
+      const response = await fetch('/api/process-stream', {
         method: 'POST',
         body: formData,
       });
@@ -137,7 +143,49 @@ export function UploadWizard({}: UploadWizardProps) {
         throw new Error(errorData.error || 'Processing failed');
       }
 
-      const result = await response.json();
+      // Process streaming response
+      const reader = response.body?.getReader();
+      const decoder = new TextDecoder();
+
+      if (!reader) {
+        throw new Error('Unable to read response stream');
+      }
+
+      let result: any = null;
+
+      while (true) {
+        const { done, value } = await reader.read();
+        
+        if (done) break;
+
+        const chunk = decoder.decode(value);
+        const lines = chunk.split('\n');
+
+        for (const line of lines) {
+          if (line.startsWith('data: ')) {
+            try {
+              const data = JSON.parse(line.slice(6));
+              
+              if (data.type === 'progress') {
+                setProgress(data.progress);
+                setProgressMessage(data.message);
+              } else if (data.type === 'complete') {
+                result = data;
+                setProgress(100);
+                setProgressMessage('Processing complete!');
+              } else if (data.type === 'error') {
+                throw new Error(data.error);
+              }
+            } catch (parseError) {
+              console.warn('Failed to parse SSE data:', parseError);
+            }
+          }
+        }
+      }
+
+      if (!result) {
+        throw new Error('Processing completed but no result received');
+      }
 
       // Show success message with processing details
       addToast({
@@ -157,12 +205,19 @@ export function UploadWizard({}: UploadWizardProps) {
       URL.revokeObjectURL(url);
 
       // Reset form
-      setUploadedFile(null);
-      setStep('upload');
-      form.reset();
+      setTimeout(() => {
+        setUploadedFile(null);
+        setStep('upload');
+        setProgress(0);
+        setProgressMessage('');
+        form.reset();
+      }, 2000); // Show success state for 2 seconds
 
     } catch (error) {
       console.error('Processing error:', error);
+      setStep('configure'); // Go back to configure step
+      setProgress(0);
+      setProgressMessage('');
       addToast({
         title: 'Processing failed',
         description: error instanceof Error ? error.message : 'An unknown error occurred',
@@ -324,6 +379,64 @@ export function UploadWizard({}: UploadWizardProps) {
               </Button>
             </div>
           </form>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  // Processing step
+  if (step === 'processing') {
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center space-x-2">
+            <Brain className="w-5 h-5" />
+            <span>Processing Your File</span>
+          </CardTitle>
+          <CardDescription>
+            AI is analyzing your content and generating flashcards...
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <div className="flex items-start space-x-3">
+            <div className="flex-shrink-0">
+              {getFileIcon(uploadedFile?.name || '')}
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="font-medium truncate">{uploadedFile?.name}</p>
+              <p className="text-sm text-muted-foreground">
+                {uploadedFile ? formatFileSize(uploadedFile.size) : ''}
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <div className="flex justify-between items-center">
+              <span className="text-sm font-medium">Progress</span>
+              <span className="text-sm text-muted-foreground">{Math.round(progress)}%</span>
+            </div>
+            <Progress value={progress} className="w-full" />
+            <p className="text-sm text-muted-foreground flex items-center">
+              <div className="w-4 h-4 mr-2 border-2 border-blue-500 border-t-transparent rounded-full animate-spin flex-shrink-0"></div>
+              {progressMessage}
+            </p>
+          </div>
+
+          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <div className="flex items-start space-x-3">
+              <div className="flex-shrink-0">
+                <div className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center">
+                  <Brain className="w-4 h-4 text-white" />
+                </div>
+              </div>
+              <div className="flex-1">
+                <h4 className="font-medium text-blue-900 mb-1">AI Processing</h4>
+                <p className="text-sm text-blue-700">
+                  Our AI is reading your content, extracting key vocabulary, and creating optimized flashcards for language learning.
+                </p>
+              </div>
+            </div>
+          </div>
         </CardContent>
       </Card>
     );
