@@ -1,0 +1,45 @@
+# FastAPI and server dependencies
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic==2.5.0
+
+# Supabase client
+supabase==2.3.0
+
+# Redis client
+redis==5.0.1
+
+# Document processing
+pdfminer.six==20221105
+pypdfium2==4.25.0
+python-pptx==0.6.23
+
+# Image processing and OCR
+opencv-python==4.8.1.78
+Pillow==10.1.0
+pytesseract==0.3.10
+paddleocr==2.7.3
+
+# Text processing
+python-docx==1.1.0
+
+# Utility libraries
+python-multipart==0.0.6
+aiofiles==23.2.1
+httpx==0.25.2
+
+# Environment and configuration
+python-dotenv==1.0.0
+pydantic-settings==2.1.0
+
+# Logging and monitoring
+structlog==23.2.0
+prometheus-client==0.19.0
+
+# Development dependencies
+pytest==7.4.3
+pytest-asyncio==0.21.1
+black==23.11.0
+isort==5.12.0
+flake8==6.1.0
+mypy==1.7.1

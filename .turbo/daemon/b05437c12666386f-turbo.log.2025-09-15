@@ -1,0 +1,331 @@
+2025-09-15T11:58:20.815160Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf(".turbo/cookies/.turbo-cookie"), AnchoredSystemPathBuf(".turbo/cookies/1.cookie")}
+2025-09-15T11:58:20.815167Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-09-15T11:58:22.215664Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/next-env.d.ts")}
+2025-09-15T11:58:22.215678Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T11:59:15.215922Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/globals.css")}
+2025-09-15T11:59:15.215932Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T11:59:24.479446Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/package.json")}
+2025-09-15T11:59:24.479473Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T11:59:33.515352Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/tailwind.config.js")}
+2025-09-15T11:59:33.515377Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T11:59:52.625743Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/package.json"), AnchoredSystemPathBuf("apps/web/src/app/globals.css")}
+2025-09-15T11:59:52.625757Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T11:59:52.769049Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/tailwind.config.js")}
+2025-09-15T11:59:52.769057Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T11:59:52.769075Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-09-15T12:00:22.015342Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("docker-compose.dev.yml"), AnchoredSystemPathBuf("README.md")}
+2025-09-15T12:00:22.015353Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-09-15T12:00:36.216263Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("package-lock.json")}
+2025-09-15T12:00:36.216272Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-09-15T12:00:45.315307Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf(".turbo/cookies/2.cookie")}
+2025-09-15T12:00:45.315314Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-09-15T12:02:05.314736Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("package-lock.json")}
+2025-09-15T12:02:05.314744Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-09-15T12:49:55.621293Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf(".turbo/cookies/3.cookie")}
+2025-09-15T12:49:55.621332Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-09-15T12:51:39.220938Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf(".turbo/cookies/4.cookie")}
+2025-09-15T12:51:39.220946Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-09-15T12:51:44.620327Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/components/ui/.toaster.tsx.swx")}
+2025-09-15T12:51:44.620336Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T12:51:44.632505Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-09-15T12:51:47.621067Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/components/ui/.toaster.tsx.swx")}
+2025-09-15T12:51:47.621076Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T12:51:47.644561Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-09-15T12:52:08.020440Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/layout.tsx")}
+2025-09-15T12:52:08.020461Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T12:52:17.321178Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/layout.tsx")}
+2025-09-15T12:52:17.321194Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T12:52:27.020466Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/components/providers.tsx")}
+2025-09-15T12:52:27.020491Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T12:52:36.320684Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/components/providers.tsx")}
+2025-09-15T12:52:36.320693Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T12:52:46.720270Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/components/providers.tsx"), AnchoredSystemPathBuf("apps/web/src/app/layout.tsx")}
+2025-09-15T12:52:46.720308Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T12:56:26.347419Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/middleware.ts")}
+2025-09-15T12:56:26.347428Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T12:56:37.346946Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/init/route.ts")}
+2025-09-15T12:56:37.346954Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T12:56:48.847328Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/init/route.ts")}
+2025-09-15T12:56:48.847338Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T12:57:02.447289Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/auth/callback/route.ts")}
+2025-09-15T12:57:02.447298Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T12:57:14.158038Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/complete/route.ts")}
+2025-09-15T12:57:14.158047Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T12:57:25.946907Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/[id]/route.ts")}
+2025-09-15T12:57:25.946925Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T12:57:37.446698Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/history/route.ts")}
+2025-09-15T12:57:37.446707Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T12:58:02.547497Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/health/route.ts")}
+2025-09-15T12:58:02.547520Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T12:58:20.346337Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/components/providers.tsx")}
+2025-09-15T12:58:20.346353Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T12:59:15.246694Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("docs/authentication-setup.md")}
+2025-09-15T12:59:15.246707Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-09-15T12:59:15.547026Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("docs/authentication-setup.md")}
+2025-09-15T12:59:15.547038Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-09-15T12:59:44.647321Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/test/page.tsx"), AnchoredSystemPathBuf("apps/web/src/app/test")}
+2025-09-15T12:59:44.647338Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T12:59:44.746433Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/test/page.tsx")}
+2025-09-15T12:59:44.746443Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:00:04.547955Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/page.tsx")}
+2025-09-15T13:00:04.548001Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:00:24.446967Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("docs/authentication-setup.md")}
+2025-09-15T13:00:24.446976Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-09-15T13:00:24.546532Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/page.tsx"), AnchoredSystemPathBuf("apps/web/src/app/test/page.tsx"), AnchoredSystemPathBuf("apps/web/src/components/providers.tsx")}
+2025-09-15T13:00:24.546544Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:01:08.245941Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/layout.tsx")}
+2025-09-15T13:01:08.245951Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:01:34.046471Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/layout.tsx")}
+2025-09-15T13:01:34.046482Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:01:57.345676Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/components/user-nav.tsx")}
+2025-09-15T13:01:57.345687Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:01:57.546025Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/components/user-nav.tsx")}
+2025-09-15T13:01:57.546042Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:02:14.546688Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/layout.tsx")}
+2025-09-15T13:02:14.546696Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:02:25.847938Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/components/user-nav.tsx")}
+2025-09-15T13:02:25.847950Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:02:43.247028Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/layout.tsx"), AnchoredSystemPathBuf("apps/web/src/components/user-nav.tsx")}
+2025-09-15T13:02:43.247038Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:04:20.045407Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/auth/callback/route.ts")}
+2025-09-15T13:04:20.045464Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:04:34.245191Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/auth/callback/route.ts")}
+2025-09-15T13:04:34.245202Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:04:45.245606Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/components/providers.tsx")}
+2025-09-15T13:04:45.245615Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:05:24.445211Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/dev/page.tsx"), AnchoredSystemPathBuf("apps/web/src/app/dev")}
+2025-09-15T13:05:24.445220Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:05:24.746946Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/dev/page.tsx")}
+2025-09-15T13:05:24.747011Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:05:39.646045Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/components/auth-form.tsx")}
+2025-09-15T13:05:39.646056Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:05:50.645964Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/layout.tsx")}
+2025-09-15T13:05:50.645973Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:06:10.746084Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/layout.tsx"), AnchoredSystemPathBuf("apps/web/src/components/providers.tsx"), AnchoredSystemPathBuf("apps/web/src/app/dev/page.tsx"), AnchoredSystemPathBuf("apps/web/src/app/auth/callback/route.ts"), AnchoredSystemPathBuf("apps/web/src/components/auth-form.tsx")}
+2025-09-15T13:06:10.746094Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:09:24.546111Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/init/route.ts")}
+2025-09-15T13:09:24.546120Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:09:36.446109Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/test-auth/route.ts"), AnchoredSystemPathBuf("apps/web/src/app/api/test-auth")}
+2025-09-15T13:09:36.446118Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:09:36.645057Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/test-auth/route.ts")}
+2025-09-15T13:09:36.645067Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:09:54.345885Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/test/page.tsx")}
+2025-09-15T13:09:54.345895Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:09:58.846057Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/test/page.tsx")}
+2025-09-15T13:09:58.846066Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:12:03.796537Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/test-auth/route.ts"), AnchoredSystemPathBuf("apps/web/src/app/test/page.tsx"), AnchoredSystemPathBuf("apps/web/src/app/api/uploads/init/route.ts")}
+2025-09-15T13:12:03.796555Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:12:52.696366Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/next.config.js")}
+2025-09-15T13:12:52.696381Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:12:57.196076Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/next.config.js")}
+2025-09-15T13:12:57.196086Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:14:31.995263Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/dev"), AnchoredSystemPathBuf("apps/web/src/app/api/dev/upload-mock"), AnchoredSystemPathBuf("apps/web/src/app/api/dev/upload-mock/route.ts")}
+2025-09-15T13:14:31.995279Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:14:32.094199Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/dev/upload-mock/route.ts")}
+2025-09-15T13:14:32.094214Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:14:45.594068Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/test/page.tsx")}
+2025-09-15T13:14:45.594102Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:14:52.503026Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/test/page.tsx")}
+2025-09-15T13:14:52.503042Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:16:09.793925Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/test/page.tsx")}
+2025-09-15T13:16:09.793942Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:16:09.793971Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-09-15T13:16:13.310682Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/test/page.tsx")}
+2025-09-15T13:16:13.310691Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:16:13.377946Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-09-15T13:16:57.493463Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/debug-cookies"), AnchoredSystemPathBuf("apps/web/src/app/api/debug-cookies/route.ts")}
+2025-09-15T13:16:57.493478Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:16:57.594222Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/debug-cookies/route.ts")}
+2025-09-15T13:16:57.594307Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:17:04.093614Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/components/providers.tsx")}
+2025-09-15T13:17:04.093627Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:17:08.893738Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/components/providers.tsx")}
+2025-09-15T13:17:08.893748Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:17:17.393749Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/test/page.tsx")}
+2025-09-15T13:17:17.393765Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:17:23.293769Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/test/page.tsx")}
+2025-09-15T13:17:23.293784Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:18:11.894941Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/debug-cookies/route.ts")}
+2025-09-15T13:18:11.894952Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:18:11.992739Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/test/page.tsx"), AnchoredSystemPathBuf("apps/web/src/components/providers.tsx")}
+2025-09-15T13:18:11.992749Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:18:11.992773Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-09-15T13:18:22.192999Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/init/route.ts")}
+2025-09-15T13:18:22.193038Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:18:27.893408Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/init/route.ts")}
+2025-09-15T13:18:27.893418Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:18:32.592785Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/init/route.ts")}
+2025-09-15T13:18:32.593407Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:18:38.892397Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/init/route.ts")}
+2025-09-15T13:18:38.892407Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:19:00.891309Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/init/route.ts")}
+2025-09-15T13:19:00.891322Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:19:00.963323Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-09-15T13:19:34.292964Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/test-upload-simple/route.ts"), AnchoredSystemPathBuf("apps/web/src/app/api/test-upload-simple")}
+2025-09-15T13:19:34.292981Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:19:34.392331Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/test-upload-simple/route.ts")}
+2025-09-15T13:19:34.392359Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:19:41.892172Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/test/page.tsx")}
+2025-09-15T13:19:41.892181Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:19:49.091925Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/test/page.tsx")}
+2025-09-15T13:19:49.091941Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:19:56.792156Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/middleware.ts")}
+2025-09-15T13:19:56.792190Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:20:05.691403Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/test/page.tsx"), AnchoredSystemPathBuf("apps/web/src/middleware.ts"), AnchoredSystemPathBuf("apps/web/src/app/api/test-upload-simple/route.ts")}
+2025-09-15T13:20:05.691457Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:20:54.191874Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/test-upload-simple/route.ts")}
+2025-09-15T13:20:54.191890Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:20:59.691955Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/init/route.ts")}
+2025-09-15T13:20:59.691965Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:21:04.691951Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/init/route.ts")}
+2025-09-15T13:21:04.691966Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:21:11.291479Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/dev/upload-mock/route.ts")}
+2025-09-15T13:21:11.291490Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:21:25.491088Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/dev/upload-file/route.ts"), AnchoredSystemPathBuf("apps/web/src/app/api/dev/upload-file")}
+2025-09-15T13:21:25.491104Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:21:25.590909Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/dev/upload-file/route.ts")}
+2025-09-15T13:21:25.590942Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:21:36.091764Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/test/page.tsx")}
+2025-09-15T13:21:36.091780Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:21:45.491414Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/test/page.tsx")}
+2025-09-15T13:21:45.491429Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:29:42.622440Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/files/[id]"), AnchoredSystemPathBuf("apps/web/src/app/api/files"), AnchoredSystemPathBuf("apps/web/src/app/api/files/[id]/route.ts")}
+2025-09-15T13:29:42.622450Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:29:43.321605Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/files/[id]/route.ts")}
+2025-09-15T13:29:43.321621Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:29:43.432031Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/files/[id]/route.ts")}
+2025-09-15T13:29:43.432040Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:29:43.432058Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-09-15T13:30:10.020911Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/dev/upload-file/route.ts")}
+2025-09-15T13:30:10.020958Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:30:12.321389Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/dev/upload-file/route.ts")}
+2025-09-15T13:30:12.321405Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:30:14.621706Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/dev/upload-file/route.ts")}
+2025-09-15T13:30:14.621716Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:30:14.621738Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-09-15T13:30:21.422559Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/test/page.tsx")}
+2025-09-15T13:30:21.422677Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:30:21.481004Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-09-15T13:30:26.320961Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/test/page.tsx")}
+2025-09-15T13:30:26.320976Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:30:35.821918Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/test/page.tsx"), AnchoredSystemPathBuf("apps/web/src/app/api/dev/upload-file/route.ts"), AnchoredSystemPathBuf("apps/web/src/app/api/files/[id]/route.ts")}
+2025-09-15T13:30:35.821929Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:31:43.021705Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/test/page.tsx")}
+2025-09-15T13:31:43.021721Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:31:43.021773Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-09-15T13:33:52.921215Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/dev/upload-mock/route.ts")}
+2025-09-15T13:33:52.921226Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:34:06.721703Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/files/[id]/route.ts")}
+2025-09-15T13:34:06.721715Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:34:16.649233Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/test/page.tsx")}
+2025-09-15T13:34:16.649244Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:34:23.220313Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/test/page.tsx")}
+2025-09-15T13:34:23.220322Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:34:28.620564Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/test/page.tsx")}
+2025-09-15T13:34:28.620575Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:34:43.220198Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/dev/upload-mock/route.ts"), AnchoredSystemPathBuf("apps/web/src/app/api/files/[id]/route.ts"), AnchoredSystemPathBuf("apps/web/src/app/test/page.tsx")}
+2025-09-15T13:34:43.220223Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:34:43.220264Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-09-15T13:35:45.221159Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/init/route.ts")}
+2025-09-15T13:35:45.221177Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:36:10.920274Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/test-upload-simple/route.ts")}
+2025-09-15T13:36:10.920285Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:36:27.638607Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/files/[id]/route.ts")}
+2025-09-15T13:36:27.638625Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:36:43.620228Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/init/route.ts"), AnchoredSystemPathBuf("apps/web/src/app/api/files/[id]/route.ts"), AnchoredSystemPathBuf("apps/web/src/app/api/test-upload-simple/route.ts")}
+2025-09-15T13:36:43.620247Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:37:20.419754Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/files/[id]/route.ts")}
+2025-09-15T13:37:20.419768Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:37:25.020372Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/files/[id]/route.ts")}
+2025-09-15T13:37:25.020390Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:37:30.919972Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/files/[id]/route.ts")}
+2025-09-15T13:37:30.919988Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:37:39.819555Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/files/[id]/route.ts")}
+2025-09-15T13:37:39.819570Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:37:46.318832Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/files/[id]/route.ts")}
+2025-09-15T13:37:46.318896Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:38:38.119911Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/files/[id]/route.ts")}
+2025-09-15T13:38:38.119922Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:39:24.819521Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf(".turbo/cookies/5.cookie")}
+2025-09-15T13:39:24.819529Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-09-15T13:41:32.326096Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/[id]/route.ts")}
+2025-09-15T13:41:32.326106Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:41:43.026959Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/init/route.ts")}
+2025-09-15T13:41:43.026975Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:42:11.125580Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/init/route.ts"), AnchoredSystemPathBuf("apps/web/src/app/api/uploads/[id]/route.ts")}
+2025-09-15T13:42:11.125596Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:43:36.926022Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/complete/route.ts")}
+2025-09-15T13:43:36.926038Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:43:39.326282Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/complete/route.ts")}
+2025-09-15T13:43:39.326298Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:43:49.626769Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/complete/route.ts")}
+2025-09-15T13:43:49.626784Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:43:57.726700Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/complete/route.ts")}
+2025-09-15T13:43:57.726709Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:44:09.626438Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/complete/route.ts")}
+2025-09-15T13:44:09.626450Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:44:09.626470Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-09-15T13:44:16.826995Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/complete/route.ts")}
+2025-09-15T13:44:16.827011Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:44:52.426335Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/complete/route.ts")}
+2025-09-15T13:44:52.426351Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:44:52.426402Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-09-15T13:45:55.226161Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/complete/route.ts")}
+2025-09-15T13:45:55.226173Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:49:17.326086Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/complete/route.ts")}
+2025-09-15T13:49:17.326106Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:50:41.724564Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/complete/route.ts")}
+2025-09-15T13:50:41.724575Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:50:41.724598Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-09-15T13:50:45.227642Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/complete/route.ts")}
+2025-09-15T13:50:45.227659Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T13:50:45.227705Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-09-15T13:51:39.325234Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf(".turbo/cookies/6.cookie")}
+2025-09-15T13:51:39.325243Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-09-15T13:55:32.924137Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf(".turbo/cookies/7.cookie")}
+2025-09-15T13:55:32.924149Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-09-15T14:01:46.250969Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/init/route.ts")}
+2025-09-15T14:01:46.250979Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T14:01:59.250283Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/[id]/route.ts")}
+2025-09-15T14:01:59.250291Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T14:02:05.485946Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/init/route.ts")}
+2025-09-15T14:02:05.485962Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T14:02:05.585177Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-09-15T14:02:50.550325Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/complete/route.ts")}
+2025-09-15T14:02:50.550333Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T14:02:55.550826Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/complete/route.ts")}
+2025-09-15T14:02:55.550842Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T14:03:11.749280Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/complete/route.ts")}
+2025-09-15T14:03:11.749297Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T14:03:28.049446Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/complete/route.ts")}
+2025-09-15T14:03:28.049456Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T14:04:25.950177Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/init/route.ts")}
+2025-09-15T14:04:25.950190Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T14:04:30.850352Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/[id]/route.ts")}
+2025-09-15T14:04:30.850360Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T14:04:40.549473Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/[id]/route.ts")}
+2025-09-15T14:04:40.549481Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T14:04:40.549504Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-09-15T14:06:08.550593Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/init/route.ts"), AnchoredSystemPathBuf("apps/web/src/app/api/uploads/[id]/route.ts")}
+2025-09-15T14:06:08.550602Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T14:06:08.550621Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-09-15T14:06:08.650759Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/[id]/route.ts"), AnchoredSystemPathBuf("apps/web/src/app/api/uploads/init/route.ts")}
+2025-09-15T14:06:08.650771Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T14:06:08.650798Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-09-15T14:06:24.083111Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/[id]/route.ts")}
+2025-09-15T14:06:24.083120Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T14:06:35.249882Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/[id]/route.ts")}
+2025-09-15T14:06:35.249892Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T14:06:46.650522Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/[id]/route.ts")}
+2025-09-15T14:06:46.650531Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T14:06:49.150241Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/[id]/route.ts")}
+2025-09-15T14:06:49.150251Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T14:06:50.949393Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/[id]/route.ts")}
+2025-09-15T14:06:50.949403Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T14:06:50.994009Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-09-15T14:06:54.150494Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/[id]/route.ts")}
+2025-09-15T14:06:54.150509Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T14:08:59.649845Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/[id]/route.ts")}
+2025-09-15T14:08:59.649856Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
+2025-09-15T14:09:06.050419Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/web/src/app/api/uploads/[id]/route.ts")}
+2025-09-15T14:09:06.050432Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@shitake-learn/web"), path: AnchoredSystemPathBuf("apps/web") }}))
