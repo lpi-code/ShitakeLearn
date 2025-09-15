@@ -1,0 +1,8 @@
+# Minimal requirements for basic functionality
+genanki>=0.13.1
+markdown>=3.9
+requests>=2.31.0
+PyYAML>=6.0.2
+
+# Install with: pip install -r requirements-minimal.txt
+

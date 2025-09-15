@@ -1,0 +1,23 @@
+# Core dependencies for Anki card generation
+genanki>=0.13.1
+markdown>=3.9
+
+# ChatGPT API integration
+requests>=2.31.0
+
+# File processing dependencies
+PyMuPDF>=1.23.0  # For PDF processing (install with: pip install PyMuPDF)
+Pillow>=10.0.0   # For image processing
+python-pptx>=0.6.21  # For PowerPoint processing
+pytesseract>=0.3.10  # For OCR on images
+
+# GUI framework (tkinter is included with Python)
+# No additional GUI dependencies needed for tkinter
+
+# Optional: For better text processing
+PyYAML>=6.0.2
+
+# Development dependencies (optional)
+# pytest>=7.0.0
+# black>=23.0.0
+# flake8>=6.0.0
