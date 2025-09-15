@@ -1,0 +1,214 @@
+# Docker Compose for ShitakeLearn production environment
+version: '3.8'
+
+services:
+  # Node.js Worker
+  worker-node:
+    build:
+      context: ./apps/worker-node
+      dockerfile: Dockerfile
+      target: production
+    container_name: shitake-worker-node
+    ports:
+      - "8080:8080"  # Health port
+    environment:
+      NODE_ENV: production
+      SUPABASE_URL: ${SUPABASE_URL}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
+      UPSTASH_REDIS_URL: ${UPSTASH_REDIS_URL}
+      UPSTASH_REDIS_TOKEN: ${UPSTASH_REDIS_TOKEN}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OLLAMA_ENDPOINT: ${OLLAMA_ENDPOINT:-}
+      LOG_LEVEL: info
+      HEALTH_PORT: 8080
+      PYTHON_WORKER_URL: http://worker-python:8000
+    volumes:
+      - worker_node_logs:/app/logs
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+  # Python Worker
+  worker-python:
+    build:
+      context: ./apps/worker-py
+      dockerfile: Dockerfile
+      target: production
+    container_name: shitake-worker-python
+    ports:
+      - "8000:8000"
+    environment:
+      ENVIRONMENT: production
+      SUPABASE_URL: ${SUPABASE_URL}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
+      UPSTASH_REDIS_URL: ${UPSTASH_REDIS_URL}
+      UPSTASH_REDIS_TOKEN: ${UPSTASH_REDIS_TOKEN}
+      LOG_LEVEL: INFO
+      MAX_CONCURRENT_JOBS: 2
+      TEMP_DIR: /tmp/shitake-worker
+      TESSERACT_CMD: /usr/bin/tesseract
+      AZURE_CV_ENDPOINT: ${AZURE_CV_ENDPOINT:-}
+      AZURE_CV_KEY: ${AZURE_CV_KEY:-}
+      GOOGLE_APPLICATION_CREDENTIALS: ${GOOGLE_APPLICATION_CREDENTIALS:-}
+    volumes:
+      - worker_temp:/tmp/shitake-worker
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 2G
+        reservations:
+          cpus: '1.0'
+          memory: 1G
+
+  # Optional: Ollama for local LLM (comment out if using cloud LLMs only)
+  # ollama:
+  #   image: ollama/ollama:latest
+  #   container_name: shitake-ollama
+  #   ports:
+  #     - "11434:11434"
+  #   volumes:
+  #     - ollama_data:/root/.ollama
+  #   environment:
+  #     OLLAMA_HOST: 0.0.0.0
+  #     OLLAMA_NUM_PARALLEL: 2
+  #     OLLAMA_MAX_LOADED_MODELS: 2
+  #   healthcheck:
+  #     test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+  #     interval: 60s
+  #     timeout: 10s
+  #     retries: 3
+  #     start_period: 60s
+  #   restart: unless-stopped
+  #   deploy:
+  #     replicas: 1
+  #     resources:
+  #       limits:
+  #         cpus: '4.0'
+  #         memory: 8G
+  #       reservations:
+  #         cpus: '2.0'
+  #         memory: 4G
+  #     # Uncomment for GPU support
+  #     # reservations:
+  #     #   devices:
+  #     #     - driver: nvidia
+  #     #       count: 1
+  #     #       capabilities: [gpu]
+
+  # Monitoring (optional)
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: shitake-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--storage.tsdb.retention.time=200h'
+      - '--web.enable-lifecycle'
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+
+  # Log aggregation (optional)
+  loki:
+    image: grafana/loki:2.9.0
+    container_name: shitake-loki
+    ports:
+      - "3100:3100"
+    volumes:
+      - loki_data:/loki
+    command: -config.file=/etc/loki/local-config.yaml
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+
+  # Reverse proxy (optional)
+  nginx:
+    image: nginx:alpine
+    container_name: shitake-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+      - nginx_logs:/var/log/nginx
+    depends_on:
+      - worker-node
+      - worker-python
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+
+volumes:
+  worker_node_logs:
+    driver: local
+  worker_temp:
+    driver: local
+  ollama_data:
+    driver: local
+  prometheus_data:
+    driver: local
+  loki_data:
+    driver: local
+  nginx_logs:
+    driver: local
+
+networks:
+  default:
+    name: shitake-prod-network
+    driver: bridge
+
+# Production deployment with Docker Swarm (optional)
+# Deploy with: docker stack deploy -c docker-compose.prod.yml shitake
+configs:
+  prometheus_config:
+    file: ./monitoring/prometheus.yml
+  nginx_config:
+    file: ./nginx/nginx.conf
+
+secrets:
+  supabase_service_key:
+    external: true
+  redis_password:
+    external: true
+  openai_api_key:
+    external: true
