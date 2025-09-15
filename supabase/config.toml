@@ -53,14 +53,3 @@ double_confirm_changes = true
 # If enabled, users need to confirm their email address before signing in.
 enable_confirmations = true
 
-# Use pre-defined map of claims
-[auth.jwt]
-default_group_name = ""
-admin_group_name = ""
-[auth.jwt.claims]
-groups = "app_metadata.groups"
-roles = "app_metadata.roles"
-
-[edge_functions]
-# Port to use for the Edge Functions.
-port = 54325

@@ -23,7 +23,7 @@ const uploadSchema = z.object({
 type UploadForm = z.infer<typeof uploadSchema>;
 
 interface UploadWizardProps {
-  onUploadStart: (uploadId: string) => void;
+  // No longer need upload tracking since processing is immediate
 }
 
 const SUPPORTED_LANGUAGES = [
@@ -40,7 +40,7 @@ const SUPPORTED_LANGUAGES = [
   { code: 'ru', name: 'Russian', flag: '🇷🇺' },
 ] as const;
 
-export function UploadWizard({ onUploadStart }: UploadWizardProps) {
+export function UploadWizard({}: UploadWizardProps) {
   const { supabase, user } = useSupabase();
   const { addToast } = useToast();
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
@@ -117,72 +117,54 @@ export function UploadWizard({ onUploadStart }: UploadWizardProps) {
     setIsUploading(true);
     
     try {
-      // Step 1: Initialize upload
-      const initResponse = await fetch('/api/uploads/init', {
+      // Create form data for immediate processing
+      const formData = new FormData();
+      formData.append('file', uploadedFile);
+      formData.append('langSrc', data.lang_src);
+      formData.append('langTgt', data.lang_tgt);
+      if (data.subject) {
+        formData.append('subject', data.subject);
+      }
+
+      // Process file immediately - no upload/storage step
+      const response = await fetch('/api/process-immediate', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          filename: uploadedFile.name,
-          content_type: uploadedFile.type,
-          content_length: uploadedFile.size,
-        }),
+        body: formData,
       });
 
-      if (!initResponse.ok) {
-        throw new Error('Failed to initialize upload');
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Processing failed');
       }
 
-      const { upload_id, upload_url } = await initResponse.json();
+      const result = await response.json();
 
-      // Step 2: Upload file to Supabase Storage
-      const uploadResponse = await fetch(upload_url, {
-        method: 'PUT',
-        body: uploadedFile,
-        headers: {
-          'Content-Type': uploadedFile.type,
-        },
-      });
-
-      if (!uploadResponse.ok) {
-        throw new Error('Failed to upload file');
-      }
-
-      // Step 3: Complete upload and start processing
-      const completeResponse = await fetch('/api/uploads/complete', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          upload_id,
-          lang_src: data.lang_src as LanguageCode,
-          lang_tgt: data.lang_tgt as LanguageCode,
-          subject: data.subject || undefined,
-        }),
-      });
-
-      if (!completeResponse.ok) {
-        throw new Error('Failed to start processing');
-      }
-
+      // Show success message with processing details
       addToast({
-        title: 'Upload successful!',
-        description: 'Your file is now being processed.',
+        title: 'Processing complete!',
+        description: `Generated ${result.cardCount} flashcards in ${Math.round(result.processingTimeMs / 1000)}s${result.fromCache ? ' (from cache)' : ''}`,
       });
 
-      onUploadStart(upload_id);
-      
+      // Trigger download of the markdown file
+      const blob = new Blob([result.cardsMarkdown], { type: 'text/markdown' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `flashcards-${data.lang_src}-${data.lang_tgt}-${Date.now()}.md`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
       // Reset form
       setUploadedFile(null);
       setStep('upload');
       form.reset();
 
     } catch (error) {
-      console.error('Upload error:', error);
+      console.error('Processing error:', error);
       addToast({
-        title: 'Upload failed',
+        title: 'Processing failed',
         description: error instanceof Error ? error.message : 'An unknown error occurred',
         variant: 'destructive',
       });
