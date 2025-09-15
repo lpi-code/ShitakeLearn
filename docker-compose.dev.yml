@@ -1,0 +1,179 @@
+# Docker Compose for ShitakeLearn development environment
+version: '3.8'
+
+services:
+  # Redis for queues and caching
+  redis:
+    image: redis:7.2-alpine
+    container_name: shitake-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes --maxmemory 512mb --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # Supabase (local instance)
+  supabase:
+    image: supabase/supabase:latest
+    container_name: shitake-supabase
+    ports:
+      - "54321:8000"  # API
+      - "54322:5432"  # Postgres
+      - "54323:3000"  # Studio
+    environment:
+      POSTGRES_PASSWORD: your-super-secret-password
+      JWT_SECRET: your-super-secret-jwt-token-with-at-least-32-characters-long
+      ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6ImFub24iLCJleHAiOjE5ODM4MTI5OTZ9.CRXP1A7WOeoJeXxjNni43kdQwgnWNReilDMblYTn_I0
+      SERVICE_ROLE_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImV4cCI6MTk4MzgxMjk5Nn0.EGIM96RAZx35lJzdJsyH-qQwv8Hdp7fsn3W0YpN81IU
+    volumes:
+      - supabase_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # Node.js Worker
+  worker-node:
+    build:
+      context: ./apps/worker-node
+      dockerfile: Dockerfile
+      target: development
+    container_name: shitake-worker-node
+    ports:
+      - "8080:8080"  # Health port
+    environment:
+      NODE_ENV: development
+      SUPABASE_URL: http://supabase:8000
+      SUPABASE_SERVICE_ROLE_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImV4cCI6MTk4MzgxMjk5Nn0.EGIM96RAZx35lJzdJsyH-qQwv8Hdp7fsn3W0YpN81IU
+      UPSTASH_REDIS_URL: redis://redis:6379
+      UPSTASH_REDIS_TOKEN: ""
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OLLAMA_ENDPOINT: http://ollama:11434
+      LOG_LEVEL: debug
+      HEALTH_PORT: 8080
+    volumes:
+      - ./apps/worker-node/src:/app/src
+      - ./apps/worker-node/logs:/app/logs
+      - ./packages/shared:/packages/shared
+    depends_on:
+      - redis
+      - supabase
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Python Worker
+  worker-python:
+    build:
+      context: ./apps/worker-py
+      dockerfile: Dockerfile
+      target: development
+    container_name: shitake-worker-python
+    ports:
+      - "8000:8000"
+    environment:
+      ENVIRONMENT: development
+      SUPABASE_URL: http://supabase:8000
+      SUPABASE_SERVICE_ROLE_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImV4cCI6MTk4MzgxMjk5Nn0.EGIM96RAZx35lJzdJsyH-qQwv8Hdp7fsn3W0YpN81IU
+      UPSTASH_REDIS_URL: redis://redis:6379
+      UPSTASH_REDIS_TOKEN: ""
+      LOG_LEVEL: DEBUG
+      MAX_CONCURRENT_JOBS: 2
+      TEMP_DIR: /tmp/shitake-worker
+      TESSERACT_CMD: /usr/bin/tesseract
+    volumes:
+      - ./apps/worker-py/src:/app/src
+      - worker_temp:/tmp/shitake-worker
+    depends_on:
+      - redis
+      - supabase
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Ollama (optional local LLM)
+  ollama:
+    image: ollama/ollama:latest
+    container_name: shitake-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      OLLAMA_HOST: 0.0.0.0
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+    # Uncomment for GPU support
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+  # Next.js Web App
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+      target: development
+    container_name: shitake-web
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: development
+      NEXT_PUBLIC_SUPABASE_URL: http://localhost:54321
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6ImFub24iLCJleHAiOjE5ODM4MTI5OTZ9.CRXP1A7WOeoJeXxjNni43kdQwgnWNReilDMblYTn_I0
+      SUPABASE_SERVICE_ROLE_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImV4cCI6MTk4MzgxMjk5Nn0.EGIM96RAZx35lJzdJsyH-qQwv8Hdp7fsn3W0YpN81IU
+      UPSTASH_REDIS_URL: redis://redis:6379
+      UPSTASH_REDIS_TOKEN: ""
+      PYTHON_WORKER_URL: http://worker-python:8000
+    volumes:
+      - ./apps/web:/app
+      - ./packages/shared:/packages/shared
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      - supabase
+      - redis
+      - worker-node
+      - worker-python
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  redis_data:
+    driver: local
+  supabase_data:
+    driver: local
+  ollama_data:
+    driver: local
+  worker_temp:
+    driver: local
+
+networks:
+  default:
+    name: shitake-network
+    driver: bridge
