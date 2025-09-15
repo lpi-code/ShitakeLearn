@@ -8,6 +8,7 @@ import { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { Progress } from '@/components/ui/progress';
 import { useSupabase } from '@/components/providers';
 import { useToast } from '@/components/ui/toaster';
 import { formatFileSize, getFileIcon } from '@/lib/utils';
@@ -23,7 +24,7 @@ const uploadSchema = z.object({
 type UploadForm = z.infer<typeof uploadSchema>;
 
 interface UploadWizardProps {
-  onUploadStart: (uploadId: string) => void;
+  // No longer need upload tracking since processing is immediate
 }
 
 const SUPPORTED_LANGUAGES = [
@@ -40,12 +41,14 @@ const SUPPORTED_LANGUAGES = [
   { code: 'ru', name: 'Russian', flag: '🇷🇺' },
 ] as const;
 
-export function UploadWizard({ onUploadStart }: UploadWizardProps) {
+export function UploadWizard({}: UploadWizardProps) {
   const { supabase, user } = useSupabase();
   const { addToast } = useToast();
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [step, setStep] = useState<'upload' | 'configure' | 'processing'>('upload');
+  const [progress, setProgress] = useState(0);
+  const [progressMessage, setProgressMessage] = useState('');
 
   const form = useForm<UploadForm>({
     resolver: zodResolver(uploadSchema),
@@ -115,74 +118,108 @@ export function UploadWizard({ onUploadStart }: UploadWizardProps) {
     }
 
     setIsUploading(true);
+    setStep('processing');
+    setProgress(0);
+    setProgressMessage('Starting processing...');
     
     try {
-      // Step 1: Initialize upload
-      const initResponse = await fetch('/api/uploads/init', {
+      // Create form data for streaming processing
+      const formData = new FormData();
+      formData.append('file', uploadedFile);
+      formData.append('langSrc', data.lang_src);
+      formData.append('langTgt', data.lang_tgt);
+      if (data.subject) {
+        formData.append('subject', data.subject);
+      }
+
+      // Use Server-Sent Events for real-time progress
+      const response = await fetch('/api/process-stream', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          filename: uploadedFile.name,
-          content_type: uploadedFile.type,
-          content_length: uploadedFile.size,
-        }),
+        body: formData,
       });
 
-      if (!initResponse.ok) {
-        throw new Error('Failed to initialize upload');
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Processing failed');
       }
 
-      const { upload_id, upload_url } = await initResponse.json();
+      // Process streaming response
+      const reader = response.body?.getReader();
+      const decoder = new TextDecoder();
 
-      // Step 2: Upload file to Supabase Storage
-      const uploadResponse = await fetch(upload_url, {
-        method: 'PUT',
-        body: uploadedFile,
-        headers: {
-          'Content-Type': uploadedFile.type,
-        },
-      });
-
-      if (!uploadResponse.ok) {
-        throw new Error('Failed to upload file');
+      if (!reader) {
+        throw new Error('Unable to read response stream');
       }
 
-      // Step 3: Complete upload and start processing
-      const completeResponse = await fetch('/api/uploads/complete', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          upload_id,
-          lang_src: data.lang_src as LanguageCode,
-          lang_tgt: data.lang_tgt as LanguageCode,
-          subject: data.subject || undefined,
-        }),
-      });
+      let result: any = null;
 
-      if (!completeResponse.ok) {
-        throw new Error('Failed to start processing');
+      while (true) {
+        const { done, value } = await reader.read();
+        
+        if (done) break;
+
+        const chunk = decoder.decode(value);
+        const lines = chunk.split('\n');
+
+        for (const line of lines) {
+          if (line.startsWith('data: ')) {
+            try {
+              const data = JSON.parse(line.slice(6));
+              
+              if (data.type === 'progress') {
+                setProgress(data.progress);
+                setProgressMessage(data.message);
+              } else if (data.type === 'complete') {
+                result = data;
+                setProgress(100);
+                setProgressMessage('Processing complete!');
+              } else if (data.type === 'error') {
+                throw new Error(data.error);
+              }
+            } catch (parseError) {
+              console.warn('Failed to parse SSE data:', parseError);
+            }
+          }
+        }
       }
 
+      if (!result) {
+        throw new Error('Processing completed but no result received');
+      }
+
+      // Show success message with processing details
       addToast({
-        title: 'Upload successful!',
-        description: 'Your file is now being processed.',
+        title: 'Processing complete!',
+        description: `Generated ${result.cardCount} flashcards in ${Math.round(result.processingTimeMs / 1000)}s${result.fromCache ? ' (from cache)' : ''}`,
       });
 
-      onUploadStart(upload_id);
-      
+      // Trigger download of the markdown file
+      const blob = new Blob([result.cardsMarkdown], { type: 'text/markdown' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `flashcards-${data.lang_src}-${data.lang_tgt}-${Date.now()}.md`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
       // Reset form
-      setUploadedFile(null);
-      setStep('upload');
-      form.reset();
+      setTimeout(() => {
+        setUploadedFile(null);
+        setStep('upload');
+        setProgress(0);
+        setProgressMessage('');
+        form.reset();
+      }, 2000); // Show success state for 2 seconds
 
     } catch (error) {
-      console.error('Upload error:', error);
+      console.error('Processing error:', error);
+      setStep('configure'); // Go back to configure step
+      setProgress(0);
+      setProgressMessage('');
       addToast({
-        title: 'Upload failed',
+        title: 'Processing failed',
         description: error instanceof Error ? error.message : 'An unknown error occurred',
         variant: 'destructive',
       });
@@ -342,6 +379,64 @@ export function UploadWizard({ onUploadStart }: UploadWizardProps) {
               </Button>
             </div>
           </form>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  // Processing step
+  if (step === 'processing') {
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center space-x-2">
+            <Brain className="w-5 h-5" />
+            <span>Processing Your File</span>
+          </CardTitle>
+          <CardDescription>
+            AI is analyzing your content and generating flashcards...
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <div className="flex items-start space-x-3">
+            <div className="flex-shrink-0">
+              {getFileIcon(uploadedFile?.name || '')}
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="font-medium truncate">{uploadedFile?.name}</p>
+              <p className="text-sm text-muted-foreground">
+                {uploadedFile ? formatFileSize(uploadedFile.size) : ''}
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <div className="flex justify-between items-center">
+              <span className="text-sm font-medium">Progress</span>
+              <span className="text-sm text-muted-foreground">{Math.round(progress)}%</span>
+            </div>
+            <Progress value={progress} className="w-full" />
+            <p className="text-sm text-muted-foreground flex items-center">
+              <div className="w-4 h-4 mr-2 border-2 border-blue-500 border-t-transparent rounded-full animate-spin flex-shrink-0"></div>
+              {progressMessage}
+            </p>
+          </div>
+
+          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <div className="flex items-start space-x-3">
+              <div className="flex-shrink-0">
+                <div className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center">
+                  <Brain className="w-4 h-4 text-white" />
+                </div>
+              </div>
+              <div className="flex-1">
+                <h4 className="font-medium text-blue-900 mb-1">AI Processing</h4>
+                <p className="text-sm text-blue-700">
+                  Our AI is reading your content, extracting key vocabulary, and creating optimized flashcards for language learning.
+                </p>
+              </div>
+            </div>
+          </div>
         </CardContent>
       </Card>
     );

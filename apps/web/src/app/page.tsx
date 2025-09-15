@@ -1,15 +1,12 @@
 'use client';
 
 import { AuthForm } from '@/components/auth-form';
-import { ProcessingStatus } from '@/components/processing-status';
 import { useSupabase } from '@/components/providers';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { UploadWizard } from '@/components/upload-wizard';
-import { useState } from 'react';
 
 export default function HomePage() {
   const { user, loading } = useSupabase();
-  const [currentUpload, setCurrentUpload] = useState<string | null>(null);
 
   if (loading) {
     return (
@@ -117,15 +114,9 @@ export default function HomePage() {
           </p>
         </div>
 
-        {currentUpload ? (
-          <ProcessingStatus 
-            uploadId={currentUpload} 
-            onComplete={() => setCurrentUpload(null)} 
-          />
-        ) : (
-          <div className="grid gap-8 lg:grid-cols-3">
-            <div className="lg:col-span-2">
-              <UploadWizard onUploadStart={setCurrentUpload} />
+        <div className="grid gap-8 lg:grid-cols-3">
+          <div className="lg:col-span-2">
+            <UploadWizard />
             </div>
             
             <div className="space-y-6">
@@ -209,7 +200,7 @@ export default function HomePage() {
                 <CardContent className="space-y-2">
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">Processing time</span>
-                    <span className="font-medium">~2-5 minutes</span>
+                    <span className="font-medium">~10-30 seconds</span>
                   </div>
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">Max file size</span>
@@ -223,7 +214,6 @@ export default function HomePage() {
               </Card>
             </div>
           </div>
-        )}
       </div>
     </div>
   );
